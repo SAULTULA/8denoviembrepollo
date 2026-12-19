@@ -1,0 +1,49 @@
+:root {
+  /* Colores */
+  --color-primary: #1565c0;
+  --color-primary-dark: #0d47a1;
+  --color-accent: #ff9800;
+  --color-success: #2e7d32;
+  --color-danger: #c62828;
+  --color-warning-bg: #fff3e0;
+  --color-warning: #e65100;
+  --color-bg: #f4f8fd;
+  --color-surface: #ffffff;
+  --color-text: #1b2733;
+  --color-muted: #66788a;
+  --color-border: #d6e1ee;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Tipografía */
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-sm: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --font-size-md: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --font-size-lg: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+  --font-size-xl: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
+
+  /* Otros */
+  --radius: 0.75rem;
+  --shadow: 0 2px 8px rgb(13 71 161 / 12%);
+  --nav-height: 4rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  background: var(--color-bg);
+}

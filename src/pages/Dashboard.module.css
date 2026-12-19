@@ -1,0 +1,20 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat--strong { background: var(--color-primary); color: #fff; }
+.stat__label { font-size: var(--font-size-sm); opacity: 0.8; }
+.stat__value { font-size: var(--font-size-xl); font-weight: 800; }
+.stat__value--negative { color: #ffcdd2; }

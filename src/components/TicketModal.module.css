@@ -1,0 +1,23 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: rgb(0 0 0 / 60%);
+}
+
+.modal__box {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 26rem);
+  max-height: 100%;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+.modal__preview { overflow: auto; max-height: 60dvh; text-align: center; border: 1px solid var(--color-border); }
+.modal__img { width: 100%; height: auto; display: block; }
+.modal__actions { display: grid; gap: var(--space-2); }
