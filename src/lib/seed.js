@@ -9,6 +9,7 @@ export function seed() {
       address: 'Diagonal al tanque de agua',
       phone: '',
       footer: '¡Gracias por tu compra!',
+      pin: '1956',
     },
     products: [
       {

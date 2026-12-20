@@ -4,7 +4,7 @@ import { useStore } from '../lib/store.jsx';
 import { useInstallPrompt } from '../lib/useInstallPrompt.js';
 
 export default function Settings() {
-  const { state, dispatch } = useStore();
+  const { state, dispatch, syncStatus, lastSync, syncNow } = useStore();
   const { canInstall, isInstalled, isIos, promptInstall } = useInstallPrompt();
   const [msg, setMsg] = useState('');
   const [newPin, setNewPin] = useState('');
@@ -56,6 +56,17 @@ export default function Settings() {
           ))}
         </div>
         <p className={ui.muted}>El logo del ticket es el archivo <code>public/logo.png</code>.</p>
+      </section>
+
+      <section className={ui.card}>
+        <h2 className={ui.card__title}>Sincronización en la nube (Supabase)</h2>
+        <p className={ui.muted}>
+          Estado: <strong>{syncStatus === 'synced' ? 'Sincronizado' : syncStatus === 'syncing' ? 'Sincronizando…' : syncStatus === 'pending' ? 'Cambios pendientes (sin internet)' : syncStatus === 'offline' ? 'Sin internet (modo offline)' : 'Error al sincronizar'}</strong>
+          {lastSync ? ` · Última vez: ${new Date(lastSync).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}` : ''}
+        </p>
+        <button type="button" className={ui.btn} onClick={syncNow}>
+          Sincronizar ahora
+        </button>
       </section>
 
       <section className={ui.card}>

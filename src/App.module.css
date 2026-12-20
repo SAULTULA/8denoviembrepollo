@@ -22,6 +22,11 @@
   font-size: var(--font-size-lg);
 }
 
+.app__sync {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+}
+
 .app__install {
   padding: var(--space-1) var(--space-3);
   border: 1px solid rgb(255 255 255 / 60%);

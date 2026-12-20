@@ -21,11 +21,19 @@ const TABS = [
   { id: 'ajustes', label: 'Ajustes', icon: '⚙️', view: Settings },
 ];
 
+const SYNC_LABELS = {
+  synced: '☁️ En línea',
+  syncing: '↻ Sincronizando',
+  pending: '⏳ Pendiente',
+  offline: '📵 Sin internet',
+  error: '⚠️ Error sync',
+};
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [unlocked, setUnlocked] = useState(false);
   const [tab, setTab] = useState('inicio');
-  const { state, dispatch } = useStore();
+  const { state, dispatch, syncStatus } = useStore();
   const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
   const low = lowStockList(state.products).length;
   const View = TABS.find((t) => t.id === tab).view;
@@ -49,6 +57,7 @@ export default function App() {
       <header className={styles.app__header}>
         <img className={styles.app__logo} src="/logo.png" alt="Logo 8 de Noviembre" />
         <h1 className={styles.app__title}>{state.settings.businessName}</h1>
+        <span className={styles.app__sync}>{SYNC_LABELS[syncStatus] || ''}</span>
         {!isInstalled && canInstall && (
           <button type="button" className={styles.app__install} onClick={promptInstall}>
             Instalar app
