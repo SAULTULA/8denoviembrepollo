@@ -3,7 +3,7 @@ import styles from './PinScreen.module.css';
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
 
-export default function PinScreen({ savedPin, onSuccess, onCreatePin }) {
+export default function PinScreen({ savedPin, onSuccess, onCreatePin, installAction }) {
   const isSetup = !savedPin;
   const [step, setStep] = useState('enter'); // 'enter' | 'confirm'
   const [firstPin, setFirstPin] = useState('');
@@ -102,6 +102,7 @@ export default function PinScreen({ savedPin, onSuccess, onCreatePin }) {
             ),
           )}
         </div>
+        {installAction}
       </div>
     </div>
   );

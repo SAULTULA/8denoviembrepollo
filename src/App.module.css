@@ -39,6 +39,19 @@
   cursor: pointer;
 }
 
+.pin__install {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-success);
+  cursor: pointer;
+}
+
 .app__main {
   max-width: 60rem;
   margin: 0 auto;

@@ -8,6 +8,8 @@ create table if not exists public.pollo_state (
 
 alter table public.pollo_state enable row level security;
 
+grant select, insert, update on public.pollo_state to anon, authenticated;
+
 -- Permite leer y guardar solo el estado del local 'local-8nov'
 create policy "pollo_state_select"
   on public.pollo_state for select

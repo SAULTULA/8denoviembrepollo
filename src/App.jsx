@@ -46,6 +46,14 @@ export default function App() {
           savedPin={state.settings.pin}
           onCreatePin={(pin) => dispatch({ type: 'settings', value: { pin } })}
           onSuccess={() => setUnlocked(true)}
+          installAction={
+            !isInstalled &&
+            canInstall && (
+              <button type="button" className={styles.pin__install} onClick={promptInstall}>
+                📲 Instalar app en este dispositivo
+              </button>
+            )
+          }
         />
       </>
     );
