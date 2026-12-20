@@ -7,6 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      devOptions: { enabled: true },
       includeAssets: ['logo.png', 'ksm.png'],
       manifest: {
         name: '8 de Noviembre',

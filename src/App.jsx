@@ -2,7 +2,9 @@ import { useState } from 'react';
 import styles from './App.module.css';
 import { useStore } from './lib/store.jsx';
 import { lowStockList } from './lib/calc.js';
+import { useInstallPrompt } from './lib/useInstallPrompt.js';
 import SplashScreen from './components/SplashScreen.jsx';
+import PinScreen from './components/PinScreen.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Sales from './pages/Sales.jsx';
 import Stock from './pages/Stock.jsx';
@@ -21,10 +23,25 @@ const TABS = [
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [unlocked, setUnlocked] = useState(false);
   const [tab, setTab] = useState('inicio');
-  const { state } = useStore();
+  const { state, dispatch } = useStore();
+  const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
   const low = lowStockList(state.products).length;
   const View = TABS.find((t) => t.id === tab).view;
+
+  if (!unlocked) {
+    return (
+      <>
+        {showSplash && <SplashScreen onDone={() => setShowSplash(false)} />}
+        <PinScreen
+          savedPin={state.settings.pin}
+          onCreatePin={(pin) => dispatch({ type: 'settings', value: { pin } })}
+          onSuccess={() => setUnlocked(true)}
+        />
+      </>
+    );
+  }
 
   return (
     <div className={styles.app}>
@@ -32,6 +49,11 @@ export default function App() {
       <header className={styles.app__header}>
         <img className={styles.app__logo} src="/logo.png" alt="Logo 8 de Noviembre" />
         <h1 className={styles.app__title}>{state.settings.businessName}</h1>
+        {!isInstalled && canInstall && (
+          <button type="button" className={styles.app__install} onClick={promptInstall}>
+            Instalar app
+          </button>
+        )}
       </header>
       <main className={styles.app__main}>
         <View goTo={setTab} />

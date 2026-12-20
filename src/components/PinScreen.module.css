@@ -1,0 +1,85 @@
+.pin {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--color-bg);
+}
+
+.pin__card {
+  width: min(100%, 22rem);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.pin__logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+}
+
+.pin__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.pin__sub {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.pin__dots {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-2) 0;
+}
+
+.pin__dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.pin__dot--filled {
+  background: var(--color-primary);
+}
+
+.pin__error {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.pin__pad {
+  display: grid;
+  grid-template-columns: repeat(3, 4.25rem);
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.pin__key {
+  height: 3.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pin__key:active {
+  background: var(--color-border);
+}
